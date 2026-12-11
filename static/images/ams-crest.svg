@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="AMS College of Engineering Crest">
+  <defs>
+    <linearGradient id="shieldBg" x1="16" y1="8" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#13294B"/>
+      <stop offset="100%" stop-color="#07111F"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="20" y1="12" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F3C86A"/>
+      <stop offset="50%" stop-color="#D4A037"/>
+      <stop offset="100%" stop-color="#A8781E"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Shield -->
+  <path d="M60 6L104 20V56C104 83.5 84.5 103.8 60 113C35.5 103.8 16 83.5 16 56V20L60 6Z" fill="url(#shieldBg)" stroke="url(#goldGrad)" stroke-width="3.5"/>
+  <!-- Inner Shield Border -->
+  <path d="M60 13L97 24.8V55.5C97 78.8 80.5 96.3 60 104.5C39.5 96.3 23 78.8 23 55.5V24.8L60 13Z" stroke="url(#goldGrad)" stroke-width="1.2" stroke-opacity="0.55"/>
+  <!-- Top Engineering Gear Motif -->
+  <g transform="translate(60, 38)" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="8.5" fill="#0B192C"/>
+    <circle cx="0" cy="0" r="3.2" fill="url(#goldGrad)"/>
+    <path d="M0 -13V-10M0 10V13M-13 0H-10M10 0H13M-9.2 -9.2L-7.1 -7.1M7.1 7.1L9.2 9.2M9.2 -9.2L7.1 -7.1M-7.1 7.1L-9.2 9.2"/>
+  </g>
+  <!-- Open Book Motif -->
+  <path d="M35 61C43 58 52 59.5 60 64C68 59.5 77 58 85 61V77C77 74.5 68 75.5 60 80C52 75.5 43 74.5 35 77V61Z" fill="#0E2038" stroke="url(#goldGrad)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 64V80" stroke="url(#goldGrad)" stroke-width="1.8"/>
+  <!-- Bottom Ribbon / Text -->
+  <text x="60" y="93" text-anchor="middle" fill="#F3C86A" font-family="Outfit, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6">AMSCE</text>
+  <text x="60" y="26" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="6.2" font-weight="600" letter-spacing="1.4">EST. 2000</text>
+</svg>

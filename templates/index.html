@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ college.name }} ({{ college.short_name }}) | Admissions {{ college.admission_cycle }} • TNEA {{ college.tnea_code }}</title>
+  <meta name="description" content="Official Admissions & Institutional Portal for {{ college.official_name }} ({{ college.name }}), Avadi, Chennai. Autonomous Institution, NAAC 'A' Grade (3.05 CGPA), Anna University Affiliated, TNEA Code {{ college.tnea_code }}." />
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/ams-crest.svg') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body data-has-server-key="{{ 'true' if has_server_key else 'false' }}">
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Official Announcement Top Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <div class="announcement-left">
+        <span class="pulse-badge">
+          <span class="pulse-dot"></span>
+          Admissions {{ college.admission_cycle }} Open
+        </span>
+        <span class="divider-dot" aria-hidden="true">•</span>
+        <span>TNEA Counselling Code: <strong class="mono-gold">{{ college.tnea_code }}</strong></span>
+        <span class="divider-dot hide-sm" aria-hidden="true">•</span>
+        <span class="hide-sm">Autonomous Institution • NAAC 'A' Grade (3.05 CGPA)</span>
+      </div>
+      <div class="announcement-right">
+        <a href="tel:{{ college.contact.phones[0] | replace(' ', '') }}" class="top-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          {{ college.contact.phones[0] }}
+        </a>
+        <a href="mailto:{{ college.contact.admission_email }}" class="top-link hide-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          {{ college.contact.admission_email }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="{{ college.official_name }} Home">
+        <img src="{{ url_for('static', filename='images/ams-crest.svg') }}" alt="AMS College of Engineering Crest" class="brand-crest" width="44" height="44" />
+        <div class="brand-text">
+          <span class="brand-title">{{ college.name }}</span>
+          <span class="brand-subtitle">Aalim Muhammed Salegh • Est. {{ college.established }}</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#programs" class="nav-link">Programs</a>
+        <a href="#admissions" class="nav-link">Admissions</a>
+        <a href="#placements" class="nav-link">Placements</a>
+        <a href="#campus" class="nav-link">Campus Life</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#admission-form" class="btn btn-gold btn-sm nav-cta-mobile">Apply Now 2026</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#admission-form" class="btn btn-gold btn-sm hide-md">Apply Now 2026</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal reveal-up">
+          <div class="hero-badges">
+            <span class="badge-pill badge-gold">Autonomous</span>
+            <span class="badge-pill">NAAC 'A' Grade (3.05)</span>
+            <span class="badge-pill">Anna University</span>
+            <span class="badge-pill">AICTE Approved</span>
+          </div>
+
+          <h1 class="hero-title">
+            Engineering Excellence.<br />
+            <span class="text-gradient-gold">Shaping Tomorrow's Innovators.</span>
+          </h1>
+
+          <p class="hero-desc">
+            <strong>{{ college.official_name }}</strong> ({{ college.short_name }}), Avadi, Chennai — empowering future engineers since {{ college.established }} through NBA-accredited curricula, AI-ready laboratories, and strong industry placements.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#admission-form" class="btn btn-gold btn-lg">
+              Start Admission Enquiry
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#programs" class="btn btn-glass btn-lg">Explore 10 Programs</a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <span class="trust-label">Established</span>
+              <span class="trust-val">{{ college.established }} • {{ college.trust.name }}</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Location</span>
+              <span class="trust-val">Muthapudupet, Avadi, Chennai – 600 055</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admissions Spotlight Card -->
+        <aside class="hero-card glass-card reveal reveal-right delay-2" aria-label="Admissions 2026-27 Spotlight">
+          <div class="spotlight-top">
+            <div>
+              <span class="spotlight-eyebrow">Official Admissions Hub</span>
+              <h2 class="spotlight-title">Admissions {{ college.admission_cycle }}</h2>
+            </div>
+            <div class="tnea-badge">
+              <span>TNEA CODE</span>
+              <strong>{{ college.tnea_code }}</strong>
+            </div>
+          </div>
+
+          <ul class="spotlight-list">
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>9 B.E. / B.Tech. + MCA Programs</strong>
+                <span>AI & DS, CSE (AI & ML), CSBS, CSE, IT, ECE, EEE, Mech, Civil</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>TNEA Counselling & Direct Quota</strong>
+                <span>Regular 1st Year, Lateral Entry (2nd Year) & TANCET MCA</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>Scholarships & Financial Aid</strong>
+                <span>First Graduate, BC/MBC/SC/ST, Minority & Merit Concessions</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>Up to ₹12 LPA Placement Offers</strong>
+                <span>TCS, Cognizant, Infosys, Wipro, L&T, Kaar Tech & more</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="spotlight-actions">
+            <a href="#admission-form" class="btn btn-gold btn-block">Register Enquiry Online</a>
+            <button type="button" class="btn btn-outline-light btn-block" id="heroOpenChat">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Ask AMS AI Assistant
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <a href="#metrics" class="scroll-indicator" aria-label="Scroll to institutional metrics">
+        <span class="mouse"><span class="wheel"></span></span>
+      </a>
+    </section>
+
+    <!-- Animated Institutional Metrics Strip -->
+    <section class="metrics-strip" id="metrics">
+      <div class="container metrics-grid">
+        {% for metric in college.metrics %}
+        <div class="metric-card reveal reveal-up delay-{{ loop.index if loop.index <= 4 else 4 }}">
+          <div class="metric-value">
+            <span class="count-num" data-count="{{ metric.value }}" data-decimals="{{ metric.decimals }}" data-suffix="{{ metric.suffix }}">0</span>
+          </div>
+          <div class="metric-label">{{ metric.label }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- About, Heritage & Leadership -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+          <span class="section-eyebrow">Heritage & Institutional Standing</span>
+          <h2 class="section-title">A Legacy of Technical Discipline & Academic Integrity</h2>
+          <p class="section-subtitle">
+            Founded under the {{ college.trust.name }} (est. {{ college.trust.founded }}) by {{ college.trust.founder }}, {{ college.official_name }} delivers industry-aligned engineering education rooted in ethics, innovation, and societal impact.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-left reveal reveal-left">
+            <div class="about-pillars">
+              <article class="vm-card">
+                <div class="vm-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+                </div>
+                <div>
+                  <h3>Our Vision</h3>
+                  <p>{{ college.vision }}</p>
+                </div>
+              </article>
+
+              <article class="vm-card">
+                <div class="vm-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <div>
+                  <h3>Our Mission</h3>
+                  <ul class="mission-list">
+                    {% for item in college.mission %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="accreditation-bar">
+              <div class="acc-item">
+                <strong>NAAC 'A' Grade</strong>
+                <span>3.05 CGPA / 4.00</span>
+              </div>
+              <div class="acc-item">
+                <strong>NBA Accredited</strong>
+                <span>CSE & ECE UG Programs</span>
+              </div>
+              <div class="acc-item">
+                <strong>Autonomous</strong>
+                <span>Anna University • UGC 2(f)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-right reveal reveal-right">
+            <div class="image-showcase">
+              <img src="{{ url_for('static', filename='images/ai-lab.png') }}" alt="AMS College of Engineering AI and Computing Laboratory" loading="lazy" />
+              <div class="image-caption">
+                <span class="caption-badge">Industry 4.0 Ready</span>
+                <p>AI Innovation Labs, High-Performance Computing & Autonomous Curriculum Design</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership Grid -->
+        <div class="leadership-block reveal reveal-up">
+          <div class="sub-header">
+            <h3>Institutional Leadership</h3>
+            <span>Guiding Vision, Governance & Academic Rigor</span>
+          </div>
+          <div class="leadership-grid">
+            {% for leader in college.leadership %}
+            <article class="leader-card">
+              <span class="leader-role">{{ leader.role }}</span>
+              <h4 class="leader-name">{{ leader.name }}</h4>
+              <p class="leader-note">{{ leader.note }}</p>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Programs & Departments -->
+    <section class="section section-tinted" id="programs">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+          <span class="section-eyebrow">Academic Programs • Affiliated to Anna University</span>
+          <h2 class="section-title">Future-Focused Engineering & Computing Degrees</h2>
+          <p class="section-subtitle">
+            Explore our AICTE-approved undergraduate (B.E. / B.Tech.) and postgraduate (MCA) programs crafted for modern industry careers and research.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-bar reveal reveal-up" role="tablist" aria-label="Filter academic programs">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Programs (10)</button>
+          <button type="button" class="filter-btn" data-filter="computing" role="tab" aria-selected="false">Computing & AI (5)</button>
+          <button type="button" class="filter-btn" data-filter="core" role="tab" aria-selected="false">Core Engineering (4)</button>
+          <button type="button" class="filter-btn" data-filter="pg" role="tab" aria-selected="false">Postgraduate (1)</button>
+        </div>
+
+        <!-- Programs Grid -->
+        <div class="programs-grid" id="programsGrid">
+          {% for prog in college.programs %}
+          <article class="program-card reveal reveal-up" data-category="{{ prog.category }}">
+            <div class="program-top">
+              <span class="degree-badge">{{ prog.degree }}</span>
+              <span class="acc-pill {% if 'NBA' in prog.accreditation %}acc-pill-gold{% endif %}">{{ prog.accreditation }}</span>
+            </div>
+            <h3 class="program-title">{{ prog.name }}</h3>
+            <p class="program-summary">{{ prog.summary }}</p>
+            <div class="program-tags">
+              {% for tag in prog.highlights %}
+              <span class="tech-tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
+            <div class="program-footer">
+              <span class="duration-meta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                {{ prog.duration }}
+              </span>
+              <button type="button" class="apply-prog-btn" data-program="{{ prog.name }}">
+                Apply for this Program →
+              </button>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Major Admissions Hub -->
+    <section class="section" id="admissions">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+          <span class="section-eyebrow">Major Admissions Hub • {{ college.admission_cycle }}</span>
+          <h2 class="section-title">Your Pathway to AMS College of Engineering</h2>
+          <p class="section-subtitle">
+            Transparent merit-based counselling via <strong>TNEA Code {{ college.tnea_code }}</strong>, Lateral Entry, TANCET MCA, and direct admission assistance.
+          </p>
+        </div>
+
+        <!-- 4-Step Admission Timeline -->
+        <div class="timeline-wrapper reveal reveal-up">
+          <div class="timeline-line" aria-hidden="true"></div>
+          <div class="timeline-grid">
+            {% for s in college.admissions.steps %}
+            <article class="step-card">
+              <span class="step-num">{{ s.step }}</span>
+              <h3>{{ s.title }}</h3>
+              <p>{{ s.desc }}</p>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Eligibility Tabs -->
+        <div class="eligibility-box reveal reveal-up">
+          <div class="elig-tabs" role="tablist" aria-label="Admission Pathways">
+            <button type="button" class="elig-tab active" data-tab="ug" role="tab" aria-selected="true">B.E. / B.Tech. (1st Year)</button>
+            <button type="button" class="elig-tab" data-tab="lateral" role="tab" aria-selected="false">Lateral Entry (2nd Year)</button>
+            <button type="button" class="elig-tab" data-tab="pg" role="tab" aria-selected="false">MCA Postgraduate</button>
+          </div>
+
+          <div class="elig-panels">
+            {% for key, path in college.admissions.pathways.items() %}
+            <div class="elig-panel {% if key == 'ug' %}active{% endif %}" id="panel-{{ key }}" role="tabpanel">
+              <div class="elig-info">
+                <span class="elig-entry-badge">{{ path.entry }}</span>
+                <h3>{{ path.title }}</h3>
+                <p>{{ path.eligibility }}</p>
+              </div>
+              <div class="elig-docs">
+                <h4>Required Documents Checklist</h4>
+                <ul>
+                  {% for doc in path.documents %}
+                  <li>{{ doc }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Scholarships -->
+        <div class="scholarships-grid reveal reveal-up">
+          {% for sch in college.admissions.scholarships %}
+          <article class="scholarship-card">
+            <span class="sch-tag">{{ sch.tag }}</span>
+            <h3>{{ sch.title }}</h3>
+            <p>{{ sch.desc }}</p>
+          </article>
+          {% endfor %}
+        </div>
+
+        <!-- Official Admission Enquiry Form -->
+        <div class="admission-form-shell reveal reveal-up" id="admission-form">
+          <div class="form-sidebar">
+            <span class="section-eyebrow eyebrow-gold">Admissions Desk {{ college.admission_cycle }}</span>
+            <h3>Submit an Official Admission Enquiry</h3>
+            <p>
+              Receive personalized counselling on branch selection, TNEA cut-offs, First Graduate & scholarship eligibility, hostel availability, and campus visits.
+            </p>
+
+            <div class="tnea-copy-box">
+              <div>
+                <small>TNEA Counselling Code</small>
+                <strong class="mono-lg">{{ college.tnea_code }}</strong>
+              </div>
+              <button type="button" class="btn btn-outline-light btn-sm" id="copyTneaBtn">Copy Code</button>
+            </div>
+
+            <div class="desk-contacts">
+              <div>
+                <span>Admissions Helpline</span>
+                <strong>{{ college.contact.phones[0] }} / {{ college.contact.phones[1] }}</strong>
+              </div>
+              <div>
+                <span>Admissions Email</span>
+                <strong>{{ college.contact.admission_email }}</strong>
+              </div>
+              <div>
+                <span>Office Hours</span>
+                <strong>{{ college.contact.office_hours }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-main">
+            <form id="enquiryForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="fullName">Applicant Full Name *</label>
+                  <input type="text" id="fullName" name="full_name" placeholder="e.g., Arjun Krishnan" required />
+                </div>
+                <div class="form-group">
+                  <label for="phoneInput">Mobile Number (WhatsApp / Call) *</label>
+                  <input type="tel" id="phoneInput" name="phone" placeholder="+91 98765 43210" required />
+                </div>
+                <div class="form-group">
+                  <label for="emailInput">Email Address *</label>
+                  <input type="email" id="emailInput" name="email" placeholder="student@example.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="cityInput">City / District</label>
+                  <input type="text" id="cityInput" name="city" placeholder="e.g., Chennai / Tiruvallur" />
+                </div>
+                <div class="form-group">
+                  <label for="programSelect">Preferred Program *</label>
+                  <select id="programSelect" name="program" required>
+                    <option value="">Select a Degree Program...</option>
+                    {% for prog in college.programs %}
+                    <option value="{{ prog.name }}">{{ prog.name }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="entryModeSelect">Admission Pathway *</label>
+                  <select id="entryModeSelect" name="entry_mode" required>
+                    <option value="TNEA Counselling (Code 1101)">TNEA Counselling (Code 1101)</option>
+                    <option value="Management / Direct Quota">Management / Direct Quota</option>
+                    <option value="Lateral Entry (2nd Year)">Lateral Entry (2nd Year)</option>
+                    <option value="TANCET / MCA Postgraduate">TANCET / MCA Postgraduate</option>
+                  </select>
+                </div>
+                <div class="form-group form-group-full">
+                  <label for="scoreInput">12th Cut-off / Percentage or TANCET Score (Optional)</label>
+                  <input type="text" id="scoreInput" name="cutoff_or_score" placeholder="e.g., 184 / 200 TNEA Cut-off or 89%" />
+                </div>
+              </div>
+
+              <div class="checkbox-row">
+                <label class="check-label">
+                  <input type="checkbox" id="hostelNeed" name="hostel_needed" />
+                  <span>Require On-Campus Hostel Details</span>
+                </label>
+                <label class="check-label">
+                  <input type="checkbox" id="transportNeed" name="transport_needed" />
+                  <span>Require College Bus Route Details</span>
+                </label>
+              </div>
+
+              <div class="form-alert" id="formAlert" role="alert" hidden></div>
+
+              <button type="submit" class="btn btn-gold btn-lg btn-block" id="submitEnquiryBtn">
+                Submit Admission Enquiry
+              </button>
+            </form>
+
+            <div class="enquiry-success" id="enquirySuccess" hidden>
+              <div class="success-icon" aria-hidden="true">✓</div>
+              <h4>Admission Enquiry Registered</h4>
+              <p id="enquirySuccessMsg"></p>
+              <div class="ref-pill">Reference ID: <strong id="enquiryRefId"></strong></div>
+              <button type="button" class="btn btn-navy" id="newEnquiryBtn">Submit Another Enquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Placements & Career Launchpad -->
+    <section class="section section-navy" id="placements">
+      <div class="container">
+        <div class="section-header section-header-light reveal reveal-up">
+          <span class="section-eyebrow eyebrow-gold">Training & Placement Cell</span>
+          <h2 class="section-title">Launching Careers in Global Tech & Core Engineering</h2>
+          <p class="section-subtitle">
+            Dedicated pre-placement training from Semester 1 prepares AMSCE students for product startups, IT consulting giants, and core manufacturing leaders.
+          </p>
+        </div>
+
+        <div class="placement-stats reveal reveal-up">
+          <div class="p-stat-card">
+            <span class="p-stat-label">Recent Highest Package</span>
+            <strong class="p-stat-value">{{ college.placements.highest_package }}</strong>
+            <small>Tech & Product Engineering Roles</small>
+          </div>
+          <div class="p-stat-card">
+            <span class="p-stat-label">Typical Entry Package</span>
+            <strong class="p-stat-value">{{ college.placements.average_range }}</strong>
+            <small>Across IT Services & Core Drives</small>
+          </div>
+          <div class="p-stat-card">
+            <span class="p-stat-label">Career Readiness</span>
+            <strong class="p-stat-value">100% Training</strong>
+            <small>Aptitude, DSA, Soft Skills & Mock Interviews</small>
+          </div>
+        </div>
+
+        <div class="pillars-grid reveal reveal-up">
+          {% for pillar in college.placements.pillars %}
+          <article class="pillar-card">
+            <span class="pillar-index">0{{ loop.index }}</span>
+            <h3>{{ pillar.title }}</h3>
+            <p>{{ pillar.desc }}</p>
+          </article>
+          {% endfor %}
+        </div>
+
+        <!-- Infinite Recruiter Marquee -->
+        <div class="marquee-wrap reveal reveal-up" aria-label="Top Recruiting Partners">
+          <div class="marquee-label">Prominent Campus Recruiters</div>
+          <div class="marquee-viewport">
+            <div class="marquee-track">
+              {% for rec in college.placements.recruiters %}
+              <span class="recruiter-chip">{{ rec }}</span>
+              {% endfor %}
+              {% for rec in college.placements.recruiters %}
+              <span class="recruiter-chip" aria-hidden="true">{{ rec }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campus Life & Facilities -->
+    <section class="section" id="campus">
+      <div class="container">
+        <div class="section-header reveal reveal-up">
+          <span class="section-eyebrow">Avadi, Chennai Campus</span>
+          <h2 class="section-title">Designed for Focused Study, Research & Residential Life</h2>
+          <p class="section-subtitle">
+            A green, secure campus in Muthapudupet, Avadi equipped with modern labs, central library, separate hostels, and Chennai-wide bus connectivity.
+          </p>
+        </div>
+
+        <div class="campus-showcase-grid reveal reveal-up">
+          <div class="campus-photo-card campus-photo-wide">
+            <img src="{{ url_for('static', filename='images/campus-life.png') }}" alt="AMS College of Engineering Central Library and Sunlit Atrium" loading="lazy" />
+            <div class="photo-overlay-caption">
+              <span>Knowledge Commons</span>
+              <h3>Central & Digital Library Atrium</h3>
+            </div>
+          </div>
+          <div class="campus-photo-card">
+            <img src="{{ url_for('static', filename='images/ai-lab.png') }}" alt="Modern AI and Engineering Innovation Laboratory" loading="lazy" />
+            <div class="photo-overlay-caption">
+              <span>Hands-On Innovation</span>
+              <h3>AI, VLSI & Core Engineering Labs</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="facilities-grid reveal reveal-up">
+          {% for fac in college.facilities %}
+          <article class="facility-card">
+            <span class="fac-tag">{{ fac.tag }}</span>
+            <h3>{{ fac.title }}</h3>
+            <p>{{ fac.desc }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Campus Map -->
+    <section class="section section-tinted" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-card reveal reveal-left">
+            <span class="section-eyebrow">Visit & Connect</span>
+            <h2>Get in Touch with AMSCE</h2>
+            <p>Have questions about admissions, TNEA Code {{ college.tnea_code }}, transport routes, or campus tours? Reach our campus office directly.</p>
+
+            <div class="contact-items">
+              <div class="contact-row">
+                <div class="c-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <strong>Campus Address</strong>
+                  <span>{{ college.official_name }}, {{ college.contact.address }}</span>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="c-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <strong>Phone Lines</strong>
+                  <span>{{ college.contact.phones[0] }} &nbsp;|&nbsp; {{ college.contact.phones[1] }}</span>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="c-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div>
+                  <strong>Official Emails</strong>
+                  <span>Admissions: {{ college.contact.admission_email }}<br/>General: {{ college.contact.general_email }}</span>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="c-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <div>
+                  <strong>Official Web Portal</strong>
+                  <a href="{{ college.website }}" target="_blank" rel="noopener noreferrer">{{ college.website }}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-frame reveal reveal-right">
+            <iframe
+              title="Aalim Muhammed Salegh College of Engineering Campus Location"
+              src="https://www.google.com/maps?q=Aalim+Muhammed+Salegh+College+of+Engineering,+Muthapudupet,+Avadi,+Chennai&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Official Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="{{ url_for('static', filename='images/ams-crest.svg') }}" alt="AMSCE Crest" width="46" height="46" />
+          <div class="brand-text">
+            <span class="brand-title">{{ college.official_name }}</span>
+            <span class="brand-subtitle">Autonomous • NAAC 'A' Grade • Anna University</span>
+          </div>
+        </div>
+        <p class="footer-about">
+          Managed by {{ college.trust.name }} (Est. {{ college.trust.founded }}). Empowering engineers in Chennai since {{ college.established }} with AICTE-approved, industry-aligned technical education.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Navigation</h4>
+        <ul>
+          <li><a href="#about">About & Leadership</a></li>
+          <li><a href="#programs">UG & PG Programs</a></li>
+          <li><a href="#admissions">Admissions {{ college.admission_cycle }}</a></li>
+          <li><a href="#placements">Training & Placements</a></li>
+          <li><a href="#campus">Campus & Hostels</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Admissions Info</h4>
+        <ul>
+          <li>TNEA Counselling Code: <strong>{{ college.tnea_code }}</strong></li>
+          <li><a href="#admission-form">Online Admission Enquiry</a></li>
+          <li>Email: {{ college.contact.admission_email }}</li>
+          <li>Phone: {{ college.contact.phones[0] }}</li>
+          <li><a href="{{ college.website }}" target="_blank" rel="noopener noreferrer">aalimec.ac.in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 {{ college.official_name }}. All rights reserved.</span>
+      <span>Muthapudupet, Avadi, IAF, Chennai – 600 055</span>
+    </div>
+  </footer>
+
+  <!-- Floating AI Chatbot Module -->
+  <div class="chatbot-root">
+    <!-- Floating Trigger Icon -->
+    <button type="button" class="chat-fab" id="chatToggleBtn" aria-label="Open AMS College AI Assistant" aria-expanded="false" aria-controls="chatWidget">
+      <span class="chat-fab-pulse" aria-hidden="true"></span>
+      <svg class="chat-icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+      </svg>
+      <svg class="chat-icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+      <span class="chat-fab-label">Ask AMS AI</span>
+    </button>
+
+    <!-- Chat Window -->
+    <section class="chat-widget" id="chatWidget" aria-label="AMS College AI Assistant" hidden>
+      <header class="chat-header">
+        <div class="chat-header-info">
+          <div class="chat-avatar">
+            <img src="{{ url_for('static', filename='images/ams-crest.svg') }}" alt="" width="28" height="28" />
+          </div>
+          <div>
+            <h3>AMSCE AI Assistant</h3>
+            <span class="chat-status" id="chatStatusBadge">
+              {% if has_server_key %}
+              Powered by Gemini AI
+              {% else %}
+              Admissions & Campus Guide
+              {% endif %}
+            </span>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button type="button" class="chat-icon-btn" id="chatKeyToggle" title="Configure Gemini API Key" aria-label="Configure Gemini API Key">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button type="button" class="chat-icon-btn" id="chatCloseBtn" title="Close chat" aria-label="Close chat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Optional Gemini API Key Drawer -->
+      <div class="chat-key-drawer" id="chatKeyDrawer" hidden>
+        <label for="geminiKeyInput">Gemini API Key (optional if set in <code>app.py</code> / env)</label>
+        <div class="key-input-row">
+          <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." autocomplete="off" />
+          <button type="button" class="btn btn-gold btn-xs" id="saveGeminiKeyBtn">Save</button>
+          <button type="button" class="btn btn-outline-light btn-xs" id="clearGeminiKeyBtn">Clear</button>
+        </div>
+        <small>Stored only in your current browser session to power live Gemini responses.</small>
+      </div>
+
+      <!-- Messages -->
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg bot">
+          <div class="msg-bubble">
+            Hello! I am the official <strong>AMS College of Engineering</strong> assistant. Ask me anything about <strong>admissions (TNEA Code 1101)</strong>, <strong>courses</strong>, <strong>placements</strong>, <strong>scholarships</strong>, <strong>hostels & buses</strong>, or navigating this page!
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="chat-chips" id="chatChips">
+        <button type="button" class="chip-btn" data-prompt="What is the TNEA code and how do I apply for 2026 admissions?">TNEA Code & Admissions</button>
+        <button type="button" class="chip-btn" data-prompt="What courses and engineering branches are offered?">Courses Offered</button>
+        <button type="button" class="chip-btn" data-prompt="Tell me about placements, packages, and top recruiters.">Placements & Packages</button>
+        <button type="button" class="chip-btn" data-prompt="Do you provide hostels, college buses, and scholarships?">Hostels & Scholarships</button>
+      </div>
+
+      <!-- Input -->
+      <form class="chat-input-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Ask about courses, TNEA 1101, placements..." autocomplete="off" required />
+        <button type="submit" class="chat-send-btn" id="chatSendBtn" aria-label="Send message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
